@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Roboto", sans-serif;
+        /* Gradient background for visual appeal */
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 380px;
+        background: #ffffff;
+        padding: 35px 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .heading {
+        font-size: 30px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    .first {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .first span {
+        font-weight: 500;
+        color: #555;
+        font-size: 16px;
+    }
+
+    input {
+        width: 60%;
+        padding: 10px 15px;
+        border-radius: 15px;
+        border: 2px solid #ddd;
+        transition: 0.3s;
+        font-size: 16px;
+        background: #f9f9f9;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #4e89ff;
+        box-shadow: 0 0 8px rgba(78, 137, 255, 0.5);
+        background: #fff;
+    }
+
+    .button {
+        width: 100%;
+        padding: 14px;
+        background: #4e89ff;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-bottom: 25px;
+    }
+
+    .button:hover {
+        background: #3a6fdc;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #result {
+        width: 100%;
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+        min-height: 22px;
+        font-size: 18px;
+    }
+
+    h3 {
+        color: #333;
+        margin-bottom: 18px;
+        font-size: 18px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .parent {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .pera {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 500;
+        background: #f0f4ff;
+        transition: 0.3s;
+        text-align: center;
+        color: #333;
+        border: 2px solid transparent;
+        font-size: 15px;
+    }
+
+    .pera b {
+        color: #4e89ff;
+        font-size: 16px;
+    }
+
+    /* Hover effect on BMI ranges */
+    .pera:hover {
+        background: #d3e0ff;
+        cursor: pointer;
+        transform: translateY(-2px); 
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1 class="heading">BMI Calculater</h1>
+        <form>
+            <div class="first"><span>Height in CM</span><input type="number" id="height"
+                    placeholder="Enter your Height"></div>
+            <div class="first"><span>Weight in KG</span><input type="number" id="weight"
+                    placeholder="Enter your Weight"></div>
+            <button class="button">calculate</button>
+            <div class="box">
+                <div id="result"></div>
+            </div>
+            <h3>BMI weight Guides 👇</h3>
+            <div class="parent">
+            <p class="pera"> <b> Under weight</b> = Less Than 18.0</p>
+            <p class="pera"><b>Normal Range</b> = 18.0 To 24.9</p>
+            <p class="pera"><b>Overweight</b> = Greater Than 24.9</p>
+            </div>
+        </form>
+    </div>
+</body>
+<script>
+    const form = document.querySelector("form")
+    const pera = document.querySelectorAll(".pera")
+    
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault()
+        const height = parseInt(document.querySelector("#height").value)
+        const weight = parseInt(document.querySelector("#weight").value)
+        const result = document.querySelector("#result")
+        const heightvalue =document.querySelector("#height").value
+        const weightvalue =document.querySelector("#weight").value
+        let value = (weight/((height/100)*(height/100))).toFixed(1)
+
+
+        if(heightvalue==="" && weightvalue===""){
+            result.innerHTML = "please Enter height and width"
+            return
+        }
+        {if (weightvalue===""){
+            result.innerHTML = "Please enter a weight."
+        }
+        else if(height<=91.44 || height >=271.78){
+            result.innerHTML = "Please enter a height between 91.44 cm and 271.78 cm.";
+        }}
+        
+        
+        
+        
+        {if (heightvalue===""){
+            result.innerHTML = "Please enter a height."
+        }
+        else if(weight<=24.947 || weight >=453.952){
+          
+          result.innerHTML = "Please enter a weight between 24.947 kgs and 453.592 kgs."
+        }
+        else if (height>91.44 && height < 271.78 &&  weight> 24.947 && weight <453.952){
+            result.innerHTML= "Your BMI :- " + value + "kg/m²"
+        }}
+
+        
+        pera.forEach(p => {
+            p.style.backgroundColor=""
+        })
+        if(height >= 91.44 && height <= 271.78 && weight >= 24.947 && weight <= 453.592){
+        if(value<18){
+            pera[0].style.backgroundColor="yellow"
+        }
+        else if (value >= 18 && value <= 24.9) {
+            pera[1].style.backgroundColor = "yellow";
+        }
+        else if (value > 24.9) {
+            pera[2].style.backgroundColor = "yellow";
+        }}
+    
+    })
+</script>
+</html>

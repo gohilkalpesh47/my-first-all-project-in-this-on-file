@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Jost", sans-serif;
+        background: linear-gradient(135deg, #4e54c8, #8f94fb);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #222;
+    }
+
+    .container {
+        width: 386px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 35px 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #4e54c8;
+        letter-spacing: 1px;
+    }
+
+    .pera p {
+        font-size: 15px;
+        color: #555;
+        line-height: 1.5;
+    }
+
+    h2 {
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 22px;
+        color: #333;
+    }
+
+    .input-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .box {
+        width: 180px;
+        height: 42px;
+        border: 2px solid #ccc;
+        border-radius: 12px;
+        padding: 5px 10px;
+        font-size: 16px;
+        outline: none;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .box:focus {
+        border-color: #6c63ff;
+        box-shadow: 0 0 8px rgba(108, 99, 255, 0.5);
+    }
+
+    button {
+        background: linear-gradient(135deg, #6c63ff, #4e54c8);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 180px;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #5a52e0, #3e44b6);
+        box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4);
+    }
+
+    div span {
+        font-size: 16px;
+        color: #333;
+    }
+
+    #array {
+        font-weight: 600;
+        color: #4e54c8;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+    }
+
+    #remain {
+        font-weight: 700;
+        color: #ff4b5c;
+        margin-left: 5px;
+    }
+
+    #newgame {
+        background: linear-gradient(135deg, #6c63ff, #4e54c8);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 180px;
+        margin-top: 10px;
+        display: none;
+    }
+</style>
+
+
+<body>
+    <div class="container">
+        <h1>Number Guessing Game</h1>
+        <form>
+            <div class="pera">
+                <p>Try and guess a random number between 1 and 100.</p>
+                <p>You have 10 attempts to guess the right number.</p>
+            </div>
+            <h2>Guess a Number</h2>
+            <div class="input-button">
+                <input type="number" class="input box" id="input" placeholder="Enter Number" maxlength="3">
+                <button class="button box" id="button">Submit guess</button>
+            </div>
+        </form>
+        <div class="msg">
+            <div id="congrats"></div>
+            <div id="error">
+                <div id="over"></div>
+            </div>
+            <div><span>Previous Guesses :- </span><span id="array"></span></div>
+            <div><span>Guesses remaining:-</span><span id="remain">10</span> </div>
+        </div>
+        <button id="newgame">Start New Game</button>
+    </div>
+</body>
+<script>
+    let randnum = Math.floor(Math.random() * 100) + 1;
+    const submit = document.querySelector("#button");
+    const number = document.getElementById("input");
+    const previousguesse = document.querySelector("#array");
+    const remains = document.querySelector("#remain");
+    const error = document.querySelector("#error");
+    const over = document.querySelector("#over");
+    const congrats = document.querySelector("#congrats");
+    const msg = document.querySelector(".msg");
+    const startbutton = document.querySelector("#newgame");
+    console.log(randnum);
+
+    number.addEventListener('input', function () {
+        
+        if (this.value.length > 3) {
+            this.value = this.value.slice(0, 3); // sirf first 3 digits allow kare
+        }
+    });
+    
+
+    // const p = document.createElement('p');
+
+
+    let prearray = [];
+    let numGuess = 0;
+
+    let playGame = true;
+    number.focus();
+    if (playGame) {
+
+        submit.addEventListener('click', function (e) {
+            e.preventDefault()
+            error.innerHTML = ""
+            const input = parseInt(number.value)
+            if (isNaN(input)) {
+                error.innerHTML = "Please enter a valid number!";
+                return; // Stop further execution
+            }
+            validateGuess(input)
+            // const num = document.getElementById("input").value;
+            // novalue(num);
+
+        })
+    }
+
+
+    // function novalue(num) {
+    //     if (num === "") {
+    //         error.innerHTML = "please Enter a Number"
+    //     }
+    // }
+
+    function validateGuess(number) {
+
+        if (number < 1 || number > 100) {
+            error.innerHTML = "Please enter a number between 1 and 100!";
+            error.style.color = "red";
+            return;
+        }
+
+        // 🔹 Check if number is already guessed
+        if (prearray.includes(number)) {
+            error.innerHTML = `You already entered ${number}! Try a new number.`;
+            error.style.backgroundColor = "#ffe6e6";
+            error.style.color = "red";
+            error.style.borderRadius = "10px";
+            error.style.padding = "6px";
+            error.style.border = "1px solid red";
+            return;
+        }
+        else {
+            prearray.push(number)
+            if (numGuess === 10) {
+                displayGuess(number)
+                displaycongrats("oops you lose😥😕")
+                displayoverMassage('Game Over. Random Number Was ' + randnum)
+                endgame()
+
+            } else {
+                displayGuess(number)
+                checkGuess(number)
+            }
+        }
+    }
+
+    function checkGuess(number) {
+        if (number === randnum) {
+            displaycongrats("congratulations🎉🎉😍😍")
+            displayMassage(`You Guess Right Number:- ${number}`)
+            endgame()
+        }
+        else if (number > randnum) {
+            displayMassage("you Guess very high number")
+        }
+        else if (number < randnum) {
+            displayMassage("you Guess very Low number")
+        }
+    }
+
+    function displayGuess(guess) {
+        number.value = ""
+        number.focus();
+        previousguesse.innerHTML = previousguesse.innerHTML + guess + ",";
+        numGuess++;
+        remains.innerHTML = 10 - numGuess
+
+    }
+    function displayoverMassage(message1) {
+        error.innerHTML = message1
+        error.style.backgroundColor = "yellow"
+        error.style.fontWeight = "bold";
+        error.style.color = "red"
+        error.style.borderRadius = "10px";
+        error.style.border = "2px solid black";
+
+    }
+    function displayMassage(message) {
+        error.innerHTML = message
+        error.style.color = "red"
+
+
+    }
+    function displaycongrats(cong) {
+        congrats.innerHTML = cong
+        congrats.style.color = "black"
+        congrats.style.fontWeight = "bold";
+
+
+
+    }
+    function endgame() {
+        number.value = ""
+        number.setAttribute("disabled", "")
+        startbutton.style.display = "block"
+        playGame = false;
+        newgame()
+    }
+    function newgame() {
+        const newgamebutton = document.querySelector("#newgame");
+        newgamebutton.addEventListener('click', function (e) {
+            randnum = Math.floor(Math.random() * 100) + 1;
+            console.log(randnum);
+            prearray = []
+            numGuess = 0
+            previousguesse.innerHTML = ""
+            remains.innerHTML = 10 - numGuess;
+            number.removeAttribute('disabled')
+            startbutton.style.display = "none"
+            displayMassage("")
+            error.style.backgroundColor = ""
+            error.style.color = ""
+            error.style.borderRadius = "";
+            error.style.border = "";
+            number.focus();
+            playGame = true
+        })
+    }
+</script>
+
+</html>

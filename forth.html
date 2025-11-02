@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Jost", sans-serif;
+        background: linear-gradient(135deg, #4e54c8, #8f94fb);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #222;
+    }
+
+    .container {
+        width: 386px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 35px 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #4e54c8;
+        letter-spacing: 1px;
+    }
+
+    .pera p {
+        font-size: 15px;
+        color: #555;
+        line-height: 1.5;
+    }
+
+    h2 {
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 22px;
+        color: #333;
+    }
+
+    .input-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .box {
+        width: 180px;
+        height: 42px;
+        border: 2px solid #ccc;
+        border-radius: 12px;
+        padding: 5px 10px;
+        font-size: 16px;
+        outline: none;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .box:focus {
+        border-color: #6c63ff;
+        box-shadow: 0 0 8px rgba(108, 99, 255, 0.5);
+    }
+
+    button {
+        background: linear-gradient(135deg, #6c63ff, #4e54c8);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 180px;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #5a52e0, #3e44b6);
+        box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4);
+    }
+
+    div span {
+        font-size: 16px;
+        color: #333;
+    }
+
+    #array {
+        font-weight: 600;
+        color: #4e54c8;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+    }
+
+    #remain {
+        font-weight: 700;
+        color: #ff4b5c;
+        margin-left: 5px;
+    }
+</style>
+
+
+<body>
+    <div class="container">
+        <h1>Number Guessing Game</h1>
+        <form>
+            <div class="pera">
+                <p>Try and guess a random number between 1 and 100.</p>
+                <p>You have 10 attempts to guess the right number.</p>
+            </div>
+            <h2>Guess a Number</h2>
+            <div class="input-button">
+                <input type="number" class="input box" id="input" placeholder="Enter Number">
+                <button class="button box" id="button">Submit guess</button>
+            </div>
+            <div class="error"><div class="over"></div></div>
+            <div><span>Previous Guesses :- </span><span id="array"></span></div>
+            <div><span>Guesses remaining:-</span><span id="remain"></span> </div>
+        </form>
+    </div>
+</body>
+<script>
+    const randnum = Math.floor(Math.random() * 100) + 1
+    console.log(randnum )
+    
+
+    const form = document.querySelector("form")
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault()
+        const number = parseInt(document.getElementById("input").value)
+        const error = document.querySelector(".error")
+        const num = document.getElementById("input").value
+        const array = document.getElementById("array")
+        const newarray = [];
+        
+        
+        
+
+        error.innerHTML = ""
+        error.style.backgroundColor=""
+        error.style.color=""
+
+        if(num===""){
+            error.innerHTML = "please Enter a Number"
+            return
+        }
+    
+        if(number<=0 || number>100){
+            error.innerHTML = "please Enter Number between 1 to 100"
+            error.style.backgroundColor="red"
+            error.style.color="white"
+        }
+
+        if(number===randnum){
+            error.innerHTML = "You Guess Right Number"
+        }
+        else if(number>randnum){
+            error.innerHTML = "you Guess very high number";
+            newarray.push(number);
+            console.log(newarray);
+            number=""
+        }
+        else if(number<randnum){
+            error.innerHTML = "you Guess very low number"
+        }
+    })
+</script>
+
+</html>
